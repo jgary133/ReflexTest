@@ -8,6 +8,16 @@ const reactionArea =
 document.querySelector(".reaction-area");
 const testInstruction =
 document.querySelector(".test-instruction");
+const resultsScreen =
+document.querySelector(".results-screen");
+const averageResult =
+document.querySelector(".average-result");
+const bestResult =
+document.querySelector(".best-result");
+const roundResults =
+document.querySelector(".round-results");
+const restartButton =
+document.querySelector(".restart-button");
 let startTime;
 let timeoutId;
 let isWaiting = false;
@@ -56,8 +66,7 @@ startButton.addEventListener("click", ()=> {
                     startRound();
                 }, 1500);
             } else {
-                testInstruction.textContent = "Test completed!";
-                reactionArea.querySelector("h2").textContent = "All 5 rounds completed!";
+                showResults();
             }
         }
     });
@@ -79,3 +88,20 @@ function startRound() {
         isReady = true;
     }, randomDelay);
 }
+function showResults () {
+    testScreen.hidden = true;
+    resultsScreen.hidden = false;
+    const totalTime = reactionTimes.reduce((sum,time) => sum + time, 0);
+    const averageTime = Math.round(totalTime / reactionTimes.length);
+    const bestTime = Math.min(...reactionTimes);
+    averageResult.textContent = `${averageTime} ms`;
+    bestResult.textContent = `${bestTime} ms`;
+    roundResults.innerHTML = "";
+    reactionTimes.forEach((time, index) => {
+        const resultItem =
+        document.createElement("div");
+        resultItem.className = "round-result-item";
+        resultItem.textContent = `Round ${index + 1}: ${time} ms`;
+        roundResults.appendChild(resultItem);
+    })
+} 
