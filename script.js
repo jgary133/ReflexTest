@@ -34,6 +34,7 @@ startButton.addEventListener("click", ()=> {
     testScreen.hidden = false;
 
     startRound();
+});
     reactionArea.addEventListener("click", () => {
         //Detect an early click
         if (isWaiting) {
@@ -70,7 +71,8 @@ startButton.addEventListener("click", ()=> {
             }
         }
     });
-});
+
+//Start round
 function startRound() {
     isWaiting = true;
     isReady = false;
@@ -105,3 +107,27 @@ function showResults () {
         roundResults.appendChild(resultItem);
     })
 } 
+
+//Restart the test
+restartButton.addEventListener("click", () => {
+    clearTimeout(timeoutId);
+    currentRound = 1;
+    reactionTimes = [];
+    isWaiting = false;
+    isReady = false;
+    roundCounter.textContent = "Round 1 / 5";
+    reactionArea.querySelector("h2").textContent = "Wait for the green screen";
+    testInstruction.textContent = "Wait for green...";
+    reactionArea.style.background = "#B83C48";
+    resultsScreen.hidden = true;
+    testScreen.hidden = false;
+    startRound();
+});
+
+//Spacebar control
+document.addEventListener("keydown", (event) => {
+    if (event.code === "Space" && !testScreen.hidden && !event.repeat) {
+        event.preventDefault();
+        reactionArea.click();
+    }
+});

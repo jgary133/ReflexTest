@@ -113,7 +113,6 @@ body {
     text-align:center;
     padding:30px;
     cursor:pointer;
-    transition: background-color 0.2s ease;
 }
 .reaction-area h2 {
     font-size:28px;
@@ -191,4 +190,41 @@ body {
 }
 .restart-button:hover {
     background-color:#207D63;
+}
+
+/* Responsive design */
+@media (max-width:600px) {
+    .app-container {
+        padding:20px;
+    }
+    .app-header {
+        gap:15px;
+        flex-wrap:wrap;
+    }
+    .main-content {
+        padding-top:50px;
+    }
+    .start-card,
+    .results-card {
+        padding:25px 20px;
+    }
+    .start-card h2,
+    .results-card h2 {
+        font-size:23px;
+    }
+    .test-info,
+    .results-summary {
+        gap:35px;
+    }
+    .reaction-area {
+        min-height:280px;
+        padding:20px;
+    }
+    .reaction-area h2 {
+        font-size:23px;
+    }
+    .test-header {
+        gap:10px;
+        font-size:13px;
+    }
 }
